@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de usuario, preferencias de espacio de trabajo y contadores de uso IA en Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "autosaveSeconds": { "type": "number" },
+        "aiGenerationsUsed": { "type": "number" },
+        "aiRefinementsUsed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "theme", "autosaveSeconds", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Registro autorizado de rol administrador en Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Proyecto de sitio web creado en Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "sourceType": { "type": "string", "enum": ["blocks", "zip"] },
+        "activePageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pagesCount": { "type": "number" },
+        "publishStatus": { "type": "string", "enum": ["draft", "pending_publish", "online"] },
+        "planId": { "type": "string", "maxLength": 60 },
+        "customDomain": { "type": "string", "maxLength": 180 },
+        "customHtml": { "type": "string", "maxLength": 300000 },
+        "customCss": { "type": "string", "maxLength": 150000 },
+        "customJs": { "type": "string", "maxLength": 150000 },
+        "zipAssets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "description", "templateId", "sourceType", "activePageId", "pagesCount", "customHtml", "customCss", "customJs", "zipAssets", "createdAt", "updatedAt"]
+    },
+    "ProjectPage": {
+      "title": "ProjectPage",
+      "description": "Página individual perteneciente a un proyecto de sitio web.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "isHome": { "type": "boolean" },
+        "order": { "type": "number" },
+        "blocks": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "name", "slug", "isHome", "order", "blocks", "updatedAt"]
+    },
+    "ProjectVersion": {
+      "title": "ProjectVersion",
+      "description": "Instantánea histórica de un proyecto para recuperación de versiones.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "pagesSnapshot": { "type": "array" },
+        "customHtml": { "type": "string", "maxLength": 300000 },
+        "customCss": { "type": "string", "maxLength": 150000 },
+        "customJs": { "type": "string", "maxLength": 150000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "label", "pagesSnapshot", "customHtml", "customCss", "customJs", "createdAt"]
+    },
+    "ProjectAsset": {
+      "title": "ProjectAsset",
+      "description": "Recurso multimedia cargado para un proyecto o biblioteca personal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sizeBytes": { "type": "number" },
+        "url": { "type": "string", "minLength": 1, "maxLength": 450000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "mimeType", "sizeBytes", "url", "createdAt"]
+    },
+    "ProjectHtmlChunk": {
+      "title": "ProjectHtmlChunk",
+      "description": "Fragmentos HTML almacenados en Firestore para sitios superiores a 290KB.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "index": { "type": "number" },
+        "total": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 270000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "index", "total", "data", "updatedAt"]
+    },
+    "Template": {
+      "title": "Template",
+      "description": "Plantilla administrada por administradores de Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "coverUrl": { "type": "string", "maxLength": 450000 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sourceType": { "type": "string", "enum": ["blocks", "zip"] },
+        "htmlContent": { "type": "string", "maxLength": 300000 },
+        "cssContent": { "type": "string", "maxLength": 200000 },
+        "jsContent": { "type": "string", "maxLength": 200000 },
+        "pages": { "type": "array" },
+        "zipAssets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "name", "description", "category", "coverUrl", "published", "featured", "sourceType", "htmlContent", "cssContent", "jsContent", "pages", "zipAssets", "createdAt", "updatedAt"]
+    },
+    "ReusableComponent": {
+      "title": "ReusableComponent",
+      "description": "Componente UI reutilizable disponible en el editor visual de Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "published": { "type": "boolean" },
+        "blockData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "description", "published", "blockData", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Orden comercial de publicación web, compra de plan, dominio y hosting gestionada en Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "clientPhone": { "type": "string", "maxLength": 40 },
+        "planId": { "type": "string", "enum": ["web_digital", "web_lista", "web_pro_asistida"] },
+        "planName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amountClp": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["confirmed", "pending"] },
+        "domainMode": { "type": "string", "enum": ["new_domain", "existing_domain", "needs_help", "none"] },
+        "domainName": { "type": "string", "maxLength": 180 },
+        "domainStatus": { "type": "string", "enum": ["not_required", "requested", "registered", "dns_pending", "active"] },
+        "domainOwnerAuthorization": { "type": "boolean" },
+        "hostingStatus": { "type": "string", "enum": ["not_required", "provisioning", "active"] },
+        "sslStatus": { "type": "string", "enum": ["not_required", "pending", "active"] },
+        "fulfillmentStep": { "type": "number" },
+        "publishedUrl": { "type": "string", "maxLength": 300 },
+        "sourceDelivered": { "type": "boolean" },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "projectId", "ownerId", "projectName", "clientName", "clientEmail", "clientPhone",
+        "planId", "planName", "amountClp", "paymentStatus", "domainMode", "domainName",
+        "domainStatus", "domainOwnerAuthorization", "hostingStatus", "sslStatus",
+        "fulfillmentStep", "publishedUrl", "sourceDelivered", "adminNotes", "createdAt", "updatedAt"
+      ]
+    },
+    "SupportRequest": {
+      "title": "SupportRequest",
+      "description": "Solicitud de asesoría para elección de dirección web o publicación asistida.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "clientPhone": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["domain_help", "assisted_setup", "dns_support"] },
+        "preferredDomain": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "clientName", "clientEmail", "clientPhone", "type", "preferredDomain", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Configuración operativa global sin PII de límites de uso de IA en Chile Web Factory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "maxAiGenerations": { "type": "number" },
+        "maxAiRefinements": { "type": "number" },
+        "maxPagesPerSite": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "maxAiGenerations", "maxAiRefinements", "maxPagesPerSite", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfiles privados de clientes y contadores de uso."
+    },
+    "/users/{userId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/ProjectAsset" },
+      "description": "Biblioteca de imágenes y logotipos del cliente."
+    },
+    "/users/{userId}/components/{componentId}": {
+      "schema": { "$ref": "#/entities/ReusableComponent" },
+      "description": "Componentes personales reutilizables."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Permisos administrativos."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Proyectos web creados por usuarios autenticados."
+    },
+    "/projects/{projectId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/ProjectPage" },
+      "description": "Páginas internas de un proyecto."
+    },
+    "/projects/{projectId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/ProjectVersion" },
+      "description": "Historial de versiones del proyecto."
+    },
+    "/projects/{projectId}/htmlChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ProjectHtmlChunk" },
+      "description": "Fragmentos HTML de proyectos extensos."
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/Template" },
+      "description": "Plantillas administradas por Chile Web Factory."
+    },
+    "/components/{componentId}": {
+      "schema": { "$ref": "#/entities/ReusableComponent" },
+      "description": "Componentes globales administrados por Chile Web Factory."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Órdenes de publicación, planes, dominios y hosting."
+    },
+    "/supportRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SupportRequest" },
+      "description": "Solicitudes de asesoría en dominios y publicación."
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Configuración global de límites de plataforma sin PII."
+    }
+  }
+}

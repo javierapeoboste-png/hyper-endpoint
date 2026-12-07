@@ -1,0 +1,6 @@
+{
+  "name": "CHILE WEB FACTORY — Generador y Editor Web con IA",
+  "description": "Plataforma de Chile Web Factory para crear, editar visualmente, comprar dominio y publicar páginas web profesionales con inteligencia artificial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
